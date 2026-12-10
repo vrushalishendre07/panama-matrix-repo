@@ -1,0 +1,23 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: panamatrix-api
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/panamatrix?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:panamatrix}
+    password: ${DB_PASSWORD:panamatrix_dev}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    default-property-inclusion: non_null
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
